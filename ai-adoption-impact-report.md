@@ -30,7 +30,7 @@ Written before the manual baseline, the mutant list and the generation.
 | Where expected values come from | tariff table in `app/engines/policy.py`, written into the tests as literals (1.5 / 0.9 / 0.5, 0.92, sepa and swift fees) |
 | Set commit | `186f51b` |
 
-How the set was made: the author picked five test ideas (from a list of hints) and Opus wrote the code. The 5 minutes run from sending the hints to the commit. They do not show how long writing these tests fully by hand would take; see section 10.
+How the set was made: the author chose the five rules to test (from a list of hints); Opus wrote the code to that choice. The 5 minutes run from sending the hints to the commit. They do not show how long writing these tests fully by hand would take; see section 10.
 
 | ID | Test name | Rule under test | Class |
 | --- | --- | --- | --- |
@@ -217,21 +217,20 @@ After review, the assistant adds one mutant to the manual set (B-01, through G-0
 
 ## 10. AI declaration and chain-ready check
 
-**AI declaration.**
+**AI declaration.** The author directed the work and made every decision; Opus (Claude Code) carried out the mechanical parts under the author's direction, because the homework was done under a critical lack of time.
 
-*Author's work:*
+*Decisions of the author:*
 
-- agreed the prediction before step 1 and compared it with the measured result;
-- chose the five test ideas of the manual baseline (per-tier spread above the allowance, one euro over the tier2 limit, both directions of the cross rate, rejection of an unknown tier or currency, transfer fee) from a list of hints;
-- designed the comparison: Sonnet as the measured assistant, and an extra run of the weaker Haiku 4.5 on the same prompt and the same mutant list (section 11);
-- read the whole generated file (10 min) and decided the disputed verdicts G-08, G-10, G-11, G-17; rejected G-10 as a false limit test, which lowered the assistant's result;
-- decided what goes into the repository and how AI use is declared.
+- the approach under time pressure: a manual baseline built from the author's own test ideas, with an extra comparison against a weaker model;
+- the five rules the manual baseline checks (per-tier spread above the allowance, one euro over the tier2 limit, both directions of the cross rate, rejection of an unknown tier or currency, transfer fee), chosen from a list of hints;
+- the prediction before step 1;
+- the measurement design: Sonnet as the measured assistant, and Haiku 4.5 as the older and weaker model on the same prompt and the same mutant list (section 11);
+- the review: the author read the whole generated file (10 min) and decided the disputed verdicts G-08, G-10, G-11, G-17; G-10 was rejected by the author as a false limit test, which lowered the assistant's result;
+- what goes into the repository (Haiku artifacts, Ukrainian copy) and how AI use is declared.
 
-*Why AI was used:* the work was done under a critical lack of time, so Opus (Claude Code) was used as a helper for the mechanical parts.
+*Done by Opus under the author's direction:* the code of the manual tests to the author's choice of rules; drafts of the mutant list, review criteria, verdicts, the rewrites R-01 and R-02 and the report text, all submitted to the author for decision; the generation, coverage and mutant runs. All numbers come from these runs.
 
-*What Opus did:* wrote the code of the manual tests from the author's ideas (the 5 minutes in section 1 include this); drafted the mutant list, the review criteria, the draft verdicts and the rewrites R-01 and R-02; ran the generation, the coverage and mutant runs; drafted the text of this report. All numbers come from these runs.
-
-*What was rejected from the assistant's output:* 15 of 20 generated tests, section 5. The generated set under measurement is the Sonnet output, committed unchanged.
+*Rejected from the assistant's output:* 15 of 20 generated tests, section 5. The generated set under measurement is the Sonnet output, committed unchanged.
 
 **Chain-ready**, run on 2026-12-18 on a fresh clone of commit `d469b7c` (new virtual environment, Python 3.13.9) after `pip install -r requirements.txt`:
 
