@@ -185,7 +185,7 @@ After review, the assistant adds one mutant to the manual set (B-01, through G-0
 
 | Row | Content |
 | --- | --- |
-| 1. On what | one module, `app/engines/fx.py`; one list of 12 mutants in four classes, fixed in `c71b94e` on 2026-12-18 before generation; both sets run on a fresh clone of this repository (section 10); assistant Claude Code `sonnet` saw the module code but not the tariff table |
+| 1. On what | one module, `app/engines/fx.py`; one list of 12 mutants in four classes, fixed in `c71b94e` on 2026-12-18 before generation; both sets run on a fresh clone at `d469b7c` (section 10); assistant Claude Code `sonnet` saw the module code but not the tariff table |
 | 2. Number | mutation score: manual 67 % · generated 75 % · combined 92 %; generated with only the accepted tests 25 %, manual + accepted 75 %; 75 % of generated tests rejected in review, 9 of 15 for the oracle |
 
 ### Block 2. Where it does not work and what it costs
@@ -219,13 +219,13 @@ After review, the assistant adds one mutant to the manual set (B-01, through G-0
 
 **AI declaration:** Because of time pressure, the manual baseline was made with partial help from Opus: the author chose the five test ideas from a list of hints, and Opus wrote the code. Opus also drafted the mutant list, the review criteria, the draft review verdicts, the rewrites R-01 and R-02, and the text of this report. The author made the decisions: the prediction, the test ideas, the choice of models, the disputed verdicts (G-08, G-10, G-11, G-17; G-10 changed to rejected). The generated set under measurement is the Sonnet output, committed unchanged. What was rejected from the assistant's output: 15 of 20 tests, section 5.
 
-**Chain-ready**, on a fresh clone of this repository after `pip install -r requirements.txt`:
+**Chain-ready**, run on 2026-12-18 on a fresh clone of commit `d469b7c` (new virtual environment, Python 3.13.9) after `pip install -r requirements.txt`:
 
 | Check on a fresh clone | Command | Passes |
 | --- | --- | --- |
-| Manual set | `pytest tests/manual` | CHAIN_MANUAL |
-| Generated set | `pytest tests/generated` | CHAIN_GENERATED |
-| Mutant run on the committed list | `python tools/run_mutants.py --set all` | CHAIN_MUTANTS |
+| Manual set | `pytest tests/manual` | yes, 8 passed |
+| Generated set | `pytest tests/generated` | yes, 20 passed |
+| Mutant run on the committed list | `python tools/run_mutants.py --set all` | yes, 11/12, survivor B-03 (same as the committed report) |
 
 **Attachments:** `tests/manual/` · `tests/generated/` · `tests/rewritten/` · `mutants.toml` · `prompts/` · `reports/` · `ai-adoption-impact-report.generic.md`.
 
