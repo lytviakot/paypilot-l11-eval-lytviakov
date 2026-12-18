@@ -19,7 +19,7 @@ Written before the manual baseline, the mutant list and the generation.
 
 ## 5. Generation Review Log (verdicts fixed before the mutant runs)
 
-Review against `prompts/review-criteria.md`. Minutes are filled after the author's check.
+Review against `prompts/review-criteria.md`. Draft verdicts and the two rewrites (R-01, R-02) were prepared by Opus (16:38–16:39, about 2 min of machine time). The author then read the generated file and checked the disputed verdicts G-08, G-10, G-11, G-17 (G-10 changed to rejected): **10 min of human review**. Per-test minutes are not split; the total goes to section 7.
 
 | id | Test | Verdict | Criterion | Reason | Action |
 | --- | --- | --- | --- | --- | --- |
