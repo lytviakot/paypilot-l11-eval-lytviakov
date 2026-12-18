@@ -1,0 +1,113 @@
+{
+  "set": "all",
+  "paths": [
+    "tests/manual",
+    "tests/generated"
+  ],
+  "started_at": "2026-12-18T16:41:45.165056+01:00",
+  "mutants_file": "mutants.toml",
+  "mutants_git": {
+    "committed_at": "2026-12-18T16:33:31+01:00",
+    "commit": "c71b94e",
+    "uncommitted": false,
+    "head": "af32ea2"
+  },
+  "killed": 11,
+  "total": 12,
+  "mutation_score": 0.9167,
+  "by_class": {
+    "значення тіру": {
+      "total": 3,
+      "killed": 3
+    },
+    "межа EUR 1 000": {
+      "total": 3,
+      "killed": 2
+    },
+    "арифметика": {
+      "total": 3,
+      "killed": 3
+    },
+    "форма результату": {
+      "total": 3,
+      "killed": 3
+    }
+  },
+  "survived": [
+    "B-01"
+  ],
+  "rows": [
+    {
+      "id": "A-01",
+      "class": "значення тіру",
+      "description": "tier2 client pays 1.5 % instead of 0.9 % (same effect as defect D20)",
+      "killed": true
+    },
+    {
+      "id": "A-02",
+      "class": "значення тіру",
+      "description": "spread is always taken from the tier1 row, whatever the client tier",
+      "killed": true
+    },
+    {
+      "id": "A-03",
+      "class": "значення тіру",
+      "description": "tier3 client pays 0.9 % instead of 0.5 %",
+      "killed": true
+    },
+    {
+      "id": "B-01",
+      "class": "межа EUR 1 000",
+      "description": "limit becomes strict: converting exactly EUR 1 000 is already charged",
+      "killed": false
+    },
+    {
+      "id": "B-02",
+      "class": "межа EUR 1 000",
+      "description": "allowance already used this month is ignored",
+      "killed": true
+    },
+    {
+      "id": "B-03",
+      "class": "межа EUR 1 000",
+      "description": "allowance is counted in the conversion currency, not in EUR equivalent",
+      "killed": true
+    },
+    {
+      "id": "C-01",
+      "class": "арифметика",
+      "description": "spread is added instead of subtracted: client gets more than mid rate",
+      "killed": true
+    },
+    {
+      "id": "C-02",
+      "class": "арифметика",
+      "description": "spread amount is ten times larger: 0.9 % becomes 9 %",
+      "killed": true
+    },
+    {
+      "id": "C-03",
+      "class": "арифметика",
+      "description": "cross rate is inverted",
+      "killed": true
+    },
+    {
+      "id": "D-01",
+      "class": "форма результату",
+      "description": "as_dict() returns numbers as strings",
+      "killed": true
+    },
+    {
+      "id": "D-02",
+      "class": "форма результату",
+      "description": "quote always reports the allowance as applied, even when spread is charged",
+      "killed": true
+    },
+    {
+      "id": "D-03",
+      "class": "форма результату",
+      "description": "quote always reports spread_pct 0 although money is charged",
+      "killed": true
+    }
+  ]
+}

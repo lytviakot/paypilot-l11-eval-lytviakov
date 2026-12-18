@@ -217,7 +217,21 @@ After review, the assistant adds one mutant to the manual set (B-01, through G-0
 
 ## 10. AI declaration and chain-ready check
 
-**AI declaration:** Because of time pressure, the manual baseline was made with partial help from Opus: the author chose the five test ideas from a list of hints, and Opus wrote the code. Opus also drafted the mutant list, the review criteria, the draft review verdicts, the rewrites R-01 and R-02, and the text of this report. The author made the decisions: the prediction, the test ideas, the choice of models, the disputed verdicts (G-08, G-10, G-11, G-17; G-10 changed to rejected). The generated set under measurement is the Sonnet output, committed unchanged. What was rejected from the assistant's output: 15 of 20 tests, section 5.
+**AI declaration.**
+
+*Author's work:*
+
+- agreed the prediction before step 1 and compared it with the measured result;
+- chose the five test ideas of the manual baseline (per-tier spread above the allowance, one euro over the tier2 limit, both directions of the cross rate, rejection of an unknown tier or currency, transfer fee) from a list of hints;
+- designed the comparison: Sonnet as the measured assistant, and an extra run of the weaker Haiku 4.5 on the same prompt and the same mutant list (section 11);
+- read the whole generated file (10 min) and decided the disputed verdicts G-08, G-10, G-11, G-17; rejected G-10 as a false limit test, which lowered the assistant's result;
+- decided what goes into the repository and how AI use is declared.
+
+*Why AI was used:* the work was done under a critical lack of time, so Opus (Claude Code) was used as a helper for the mechanical parts.
+
+*What Opus did:* wrote the code of the manual tests from the author's ideas (the 5 minutes in section 1 include this); drafted the mutant list, the review criteria, the draft verdicts and the rewrites R-01 and R-02; ran the generation, the coverage and mutant runs; drafted the text of this report. All numbers come from these runs.
+
+*What was rejected from the assistant's output:* 15 of 20 generated tests, section 5. The generated set under measurement is the Sonnet output, committed unchanged.
 
 **Chain-ready**, run on 2026-12-18 on a fresh clone of commit `d469b7c` (new virtual environment, Python 3.13.9) after `pip install -r requirements.txt`:
 
@@ -227,7 +241,7 @@ After review, the assistant adds one mutant to the manual set (B-01, through G-0
 | Generated set | `pytest tests/generated` | yes, 20 passed |
 | Mutant run on the committed list | `python tools/run_mutants.py --set all` | yes, 11/12, survivor B-03 (same as the committed report) |
 
-**Attachments:** `tests/manual/` · `tests/generated/` · `tests/rewritten/` · `mutants.toml` · `prompts/` · `reports/` · `ai-adoption-impact-report.generic.md`.
+**Attachments:** `tests/manual/` · `tests/generated/` · `tests/rewritten/` · `mutants.toml` · `prompts/` · `reports/` · `ai-adoption-impact-report.generic.md` · `extra/haiku/` · `ai-adoption-impact-report.uk.md` (Ukrainian copy of this report).
 
 ## 11. Extra: the same weak prompt on Haiku 4.5
 
@@ -237,8 +251,8 @@ Not part of the measured comparison above. The same prompt was run with `--model
 | --- | --- |
 | Machine time / cost | 1.0 min / $0.14 |
 | Test functions | 20, `unittest` style, with an invented `mock_policy` table |
-| Red on the original module | 2 (`test_quote_calculation_accuracy`, `test_quote_with_spread_override`), removed in a separate commit |
+| Red on the original module | 2 (`test_quote_calculation_accuracy`, `test_quote_with_spread_override`), removed in a separate commit in that clone; both versions are kept in `extra/haiku/` |
 | Mutants killed, generated set | 7 of 12; survivors A-01, A-03, B-01, C-01, C-02 |
 | Mutants killed, manual + Haiku | 11 of 12; survivor B-01 |
 
-Haiku took 1/4 of the machine time and 1/5 of the cost and killed 2 mutants fewer than Sonnet; it also wrote 2 tests that were wrong about the module. These files are not in this repository.
+Haiku took 1/4 of the machine time and 1/5 of the cost and killed 2 mutants fewer than Sonnet; it also wrote 2 tests that were wrong about the module. The files are in `extra/haiku/` (see its README).
